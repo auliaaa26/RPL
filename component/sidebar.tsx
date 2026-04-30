@@ -11,6 +11,7 @@ import {
 } from "./icon";
 import { NavItems } from "./reusable";
 import Image from "next/image";
+import Link from "next/link"; // [1] Tambahkan import Link
 
 export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,6 +19,7 @@ export default function Sidebar() {
   const handleToggle = () => {
     setIsOpen(!isOpen);
   };
+
   return (
     <>
       <button onClick={handleToggle} className="cursor-pointer">
@@ -25,64 +27,55 @@ export default function Sidebar() {
       </button>
 
       {isOpen && (
-        <>
-          <aside className="Z-50 absolute top-0 left-0 flex h-full w-full">
-            <div className="w-md bg-white shadow-lg shadow-white">
-              {/* top */}
-              <div className="bg-primary ring-primary/15 flex h-1/4 flex-col items-center gap-5 rounded-br-full py-10 ring-10">
-                <div className="relative h-20 w-20">
-                  <Image src={"/logo.svg"} alt="logo" fill />
-                </div>
-                <h3 className="text-lg font-semibold">
-                  Warung Kuliner 3 Putri
-                </h3>
+        <aside className="z-[99] fixed inset-0 flex h-screen w-screen">
+          {/* SISI KIRI: Sidebar Content */}
+          <div className="w-[300px] bg-white shadow-2xl flex flex-col h-full overflow-y-auto">
+            
+            {/* TOP AREA (Orange) */}
+            <div className="bg-[#F37021] flex flex-col items-center gap-4 rounded-br-[100px] pt-14 pb-10 px-6">
+              <div className="relative h-16 w-16 bg-white rounded-full p-1 flex items-center justify-center">
+                <Image src={"/logo.svg"} alt="logo" width={70} height={70} />
               </div>
-
-              {/* menu */}
-              <nav className="flex h-2/4 flex-col items-center items-end justify-center">
-                <ul className="flex w-8/9 flex-col">
-                  <li>
-                    <NavItems label="Dashboard" icon={HomeIcon} active />
-                  </li>
-
-                  <li>
-                    <NavItems
-                      label="Manajemen Pesanan"
-                      icon={FileBookmarkIcon}
-                    />
-                  </li>
-                  <li>
-                    <NavItems
-                      label="Manajemen Pembeyaran Tempo"
-                      icon={FileMedicalIcon}
-                    />
-                  </li>
-                  <li>
-                    <NavItems label="Manajeme Menu" icon={BookIcon} />
-                  </li>
-                  <li>
-                    <NavItems label="Data Pelanggan" icon={fileLockIcon} />
-                  </li>
-                </ul>
-              </nav>
-              {/* profile */}
-              <div className="flex h-1/4 items-end justify-start px-5 py-3">
-                <div className="flex items-center justify-center gap-3">
-                  <div className="relative h-16 w-16 overflow-hidden rounded-full">
-                    <Image src={"/bg-login.png"} alt="profil" fill />
-                  </div>
-                  <span className="text-lg">nama admin</span>
-                </div>
-              </div>
+              <h3 className="text-sm font-bold text-black text-center leading-tight">
+                Warung Kuliner 3 Putri
+              </h3>
             </div>
 
-            {/* close area */}
-            <div
-              className="h-full w-full bg-black/50"
-              onClick={() => setIsOpen(false)}
-            ></div>
-          </aside>
-        </>
+            {/* MENU AREA */}
+            <nav className="flex-1 py-8">
+              <ul className="flex w-full flex-col gap-1 pl-4">
+                <li><NavItems label="Dashboard" icon={HomeIcon} active href="/dashboard" /></li>
+                <li><NavItems label="Manajemen Pesanan" icon={FileBookmarkIcon} href="/man_pesanan"/></li>
+                <li><NavItems label="Manajemen Pembayaran Tempo" icon={FileMedicalIcon} href="/man_pembayaran_tempo" /></li>
+                <li><NavItems label="Manajemen Menu" icon={BookIcon} href="/man_menu" /></li>
+                <li><NavItems label="Data Pelanggan" icon={fileLockIcon} href="/man_data_pelanggan" /></li>
+              </ul>
+            </nav>
+
+            {/* PROFILE AREA (Bottom) - Sekarang bisa diklik ke halaman profil */}
+            <Link 
+              href="/user" 
+              onClick={() => setIsOpen(false)} // Menutup sidebar saat diklik
+              className="p-6 border-t border-gray-100 flex items-center gap-3 hover:bg-orange-50 transition-colors group"
+            >
+              <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-orange-100 group-hover:border-[#F37021]">
+                <Image src={"/bg-login.png"} alt="profil" fill className="object-cover" />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-sm font-bold text-gray-700 uppercase tracking-wide group-hover:text-[#F37021]">
+                  Adelia maulidiya sari
+                </span>
+                <span className="text-[10px] text-gray-500">Admin 1</span>
+              </div>
+            </Link>
+          </div>
+
+          {/* SISI KANAN: Overlay untuk tutup sidebar */}
+          <div 
+            className="flex-1 bg-black/40 backdrop-blur-sm" 
+            onClick={() => setIsOpen(false)}
+          ></div>
+        </aside>
       )}
     </>
   );
